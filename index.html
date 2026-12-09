@@ -4539,15 +4539,41 @@
               </div>
 
               <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <label class="font-bold text-forest-900">② 米家 S800 八电极体成分（选填）</label>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold">硬地光脚 · 看纵向趋势</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <span class="text-[10px] text-slate-500">骨骼肌量(kg)</span>
+                    <input id="asSmm" type="number" step="0.1" value="" placeholder="如 14.8" oninput="updateAssessBodyField('smm', this.value)" class="w-full border rounded p-1.5 font-bold text-emerald-800 bg-white">
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-slate-500">体脂率(%)</span>
+                    <input id="asBfp" type="number" step="0.1" value="" placeholder="如 18.5" oninput="updateAssessBodyField('bfp', this.value)" class="w-full border rounded p-1.5 font-bold text-forest-900 bg-white">
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-slate-500">下肢肌肉均衡</span>
+                    <select id="asLegSymmetry" onchange="updateAssessBodyField('legSymmetry', this.value)" class="w-full border rounded p-1.5 font-semibold text-forest-900 bg-white text-[11px]">
+                      <option value="">未测</option>
+                      <option value="均衡">左右均衡</option>
+                      <option value="左侧偏弱">左侧偏弱</option>
+                      <option value="右侧偏弱">右侧偏弱</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs">
                 <div class="flex items-center justify-between gap-1">
-                  <label class="font-bold text-forest-900">② 4 项核心体测数据（支持增删改与方向判定）</label>
+                  <label class="font-bold text-forest-900">③ 4 项核心体测数据（支持增删改与方向判定）</label>
                   <button type="button" onclick="addAssessTestItem()" class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 text-[10px] font-bold">+ 新增项目</button>
                 </div>
                 <div id="assessTestItemsBox" class="space-y-1.5"></div>
               </div>
 
               <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs">
-                <label for="asSummaryNote" class="font-bold text-forest-900 block">③ 本次实测简评 / 体态观察</label>
+                <label for="asSummaryNote" class="font-bold text-forest-900 block">④ 本次实测简评 / 体态观察</label>
                 <textarea id="asSummaryNote" rows="3" oninput="updateAssessSummaryNote(this.value)" placeholder="记录本次体态观察、落地缓冲、左右侧对称性或下阶段训练重点..." class="w-full border border-slate-200 rounded-lg p-2 text-xs text-slate-700 bg-slate-50/60 focus:bg-white focus:outline-none focus:border-forest-900 leading-relaxed"></textarea>
               </div>
 
@@ -7279,6 +7305,9 @@
         testDate: getOffsetDate(0),
         height: 130,
         weight: 26,
+        smm: "",
+        bfp: "",
+        legSymmetry: "",
         testItems: [
           { name: "立定跳远", val: 135, unit: "cm", dir: "higher" },
           { name: "闭眼单脚站(左)", val: 22, unit: "秒", dir: "higher" },
@@ -11174,7 +11203,15 @@ ${clientContext}
       const slotText = (stu.scheduleSlot || "").trim() || "待沟通";
       const msList = Array.isArray(stu.milestones) ? stu.milestones : [];
       const lastMs = msList.length ? msList[msList.length - 1] : null;
-      const remarkText = (stu.notes || "").trim() || (lastMs?.fmsRemark || "").trim() || (oa.summaryNote || "").trim() || "暂无";
+      const baseRemark = (stu.notes || "").trim() || (lastMs?.fmsRemark || "").trim() || (oa.summaryNote || "").trim() || "暂无";
+      const s800Parts = [];
+      const curSmm = oa.smm !== "" && oa.smm != null ? oa.smm : (lastMs?.smm ?? "");
+      const curBfp = oa.bfp !== "" && oa.bfp != null ? oa.bfp : (lastMs?.bfp ?? "");
+      const curSym = (oa.legSymmetry || lastMs?.legSymmetry || "").trim();
+      if (curSmm !== "") s800Parts.push(`骨骼肌 ${curSmm}kg`);
+      if (curBfp !== "") s800Parts.push(`体脂 ${curBfp}%`);
+      if (curSym) s800Parts.push(`下肢${curSym}`);
+      const remarkText = s800Parts.length ? `${baseRemark}（S800体测：${s800Parts.join(" / ")}）` : baseRemark;
       const text = [
         "📋【Leo定制双语体能 · 学员基础档案】",
         `姓名：${stu.name}（${genderText}）`,
@@ -11225,10 +11262,15 @@ ${clientContext}
 
       if (msList.length === 1) {
         const lines = (firstMs.items || []).map(it => `• ${it.name}：${it.val}${it.unit || ""}`).join("\n");
+        const s800Base = [];
+        if (firstMs.smm != null && firstMs.smm !== "") s800Base.push(`骨骼肌量 ${firstMs.smm}kg`);
+        if (firstMs.bfp != null && firstMs.bfp !== "") s800Base.push(`体脂率 ${firstMs.bfp}%`);
+        if (firstMs.legSymmetry) s800Base.push(`下肢肌肉：${firstMs.legSymmetry}`);
         const text = [
           `📈【Leo双语体能 · ${stu.name} 期初基线数据】`,
           `测评日期：${firstMs.date || "--"}（已建期初基线）`,
           `身高体重：${firstMs.height || "--"}cm / ${firstMs.weight || "--"}kg ｜ BMI ${bmiEval.bmi || "--"}（${bmiEval.label}）`,
+          ...(s800Base.length ? [`S800体成分：${s800Base.join(" ｜ ")}`] : []),
           lines,
           `实测简评：${firstMs.fmsRemark || "暂无"}`
         ].join("\n");
@@ -11240,6 +11282,22 @@ ${clientContext}
       const wDiff = +((parseFloat(lastMs.weight) || 0) - (parseFloat(firstMs.weight) || 0)).toFixed(1);
       const hDiffStr = hDiff === 0 ? "持平" : `${hDiff > 0 ? "+" : ""}${hDiff}cm`;
       const wDiffStr = wDiff === 0 ? "持平" : `${wDiff > 0 ? "+" : ""}${wDiff}kg`;
+      const s800Lines = [];
+      if (firstMs.smm != null && lastMs.smm != null) {
+        const dSmm = +((parseFloat(lastMs.smm) - parseFloat(firstMs.smm)).toFixed(1));
+        s800Lines.push(`骨骼肌量：${firstMs.smm}kg → ${lastMs.smm}kg（${dSmm === 0 ? "持平" : (dSmm > 0 ? "+" + dSmm : dSmm) + "kg"}）`);
+      } else if (lastMs.smm != null) {
+        s800Lines.push(`骨骼肌量：最新 ${lastMs.smm}kg`);
+      }
+      if (firstMs.bfp != null && lastMs.bfp != null) {
+        const dBfp = +((parseFloat(lastMs.bfp) - parseFloat(firstMs.bfp)).toFixed(1));
+        s800Lines.push(`体脂率：${firstMs.bfp}% → ${lastMs.bfp}%（${dBfp === 0 ? "持平" : (dBfp > 0 ? "+" + dBfp : dBfp) + "%"}）`);
+      } else if (lastMs.bfp != null) {
+        s800Lines.push(`体脂率：最新 ${lastMs.bfp}%`);
+      }
+      if (firstMs.legSymmetry || lastMs.legSymmetry) {
+        s800Lines.push(`下肢肌肉均衡：${firstMs.legSymmetry || "未测"} → ${lastMs.legSymmetry || "未测"}`);
+      }
       const compareItems = (lastMs.items || []).map(it => {
         const baseMatch = (firstMs.items || []).find(x => x.name === it.name);
         if (!baseMatch) return `• ${it.name}：最新 ${it.val}${it.unit || ""}`;
@@ -11252,6 +11310,7 @@ ${clientContext}
         `测评跨度：${firstMs.date || "--"} → ${lastMs.date || "--"}（共 ${msList.length} 次留档）`,
         `身高变化：${firstMs.height || "--"}cm → ${lastMs.height || "--"}cm（${hDiffStr}）`,
         `体重变化：${firstMs.weight || "--"}kg → ${lastMs.weight || "--"}kg（${wDiffStr}）｜最新 BMI ${bmiEval.bmi || "--"}（${bmiEval.label}）`,
+        ...(s800Lines.length ? [`S800体成分：${s800Lines.join(" ｜ ")}`] : []),
         compareItems,
         `最新简评：${lastMs.fmsRemark || "暂无"}`
       ].join("\n");
@@ -11301,6 +11360,9 @@ ${clientContext}
           if (lastMs && typeof lastMs.fmsRemark === "string") {
             oa.summaryNote = lastMs.fmsRemark;
           }
+          oa.smm = (lastMs && lastMs.smm != null && lastMs.smm !== "") ? lastMs.smm : "";
+          oa.bfp = (lastMs && lastMs.bfp != null && lastMs.bfp !== "") ? lastMs.bfp : "";
+          oa.legSymmetry = (lastMs && lastMs.legSymmetry) ? lastMs.legSymmetry : "";
           oa._loadedStuId = stu.id;
         }
       }
@@ -11320,10 +11382,16 @@ ${clientContext}
       const wInp = document.getElementById("asWeight");
       const dInp = document.getElementById("asTestDate");
       const nInp = document.getElementById("asSummaryNote");
+      const smmInp = document.getElementById("asSmm");
+      const bfpInp = document.getElementById("asBfp");
+      const symInp = document.getElementById("asLegSymmetry");
       if (hInp && document.activeElement !== hInp) hInp.value = oa.height ?? "";
       if (wInp && document.activeElement !== wInp) wInp.value = oa.weight ?? "";
       if (dInp && document.activeElement !== dInp) dInp.value = oa.testDate || getOffsetDate(0);
       if (nInp && document.activeElement !== nInp) nInp.value = oa.summaryNote || "";
+      if (smmInp && document.activeElement !== smmInp) smmInp.value = oa.smm ?? "";
+      if (bfpInp && document.activeElement !== bfpInp) bfpInp.value = oa.bfp ?? "";
+      if (symInp && document.activeElement !== symInp) symInp.value = oa.legSymmetry || "";
 
       const testItems = ensureAssessTestItems(oa);
       const itemsBox = document.getElementById("assessTestItemsBox");
@@ -11353,6 +11421,9 @@ ${clientContext}
     window.updateAssessBodyField = (field, val) => {
       if (field === "height" || field === "weight") {
         state.offlineAssessment[field] = parseFloat(val) || 0;
+      } else if (field === "smm" || field === "bfp") {
+        const trimmed = String(val ?? "").trim();
+        state.offlineAssessment[field] = trimmed === "" ? "" : (isNaN(parseFloat(trimmed)) ? "" : parseFloat(trimmed));
       } else {
         state.offlineAssessment[field] = val;
       }
@@ -11459,6 +11530,14 @@ ${clientContext}
               </div>
             </div>
           </div>
+          ${(base.smm != null || base.bfp != null || base.legSymmetry) ? `
+          <div class="bg-emerald-50/40 border border-emerald-200/70 rounded-xl p-2.5 flex flex-wrap items-center gap-3 text-xs">
+            <span class="text-[10px] font-extrabold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded">米家 S800 基线</span>
+            ${base.smm != null ? `<span>骨骼肌量 <strong class="text-forest-900">${base.smm} kg</strong></span>` : ''}
+            ${base.bfp != null ? `<span>体脂率 <strong class="text-forest-900">${base.bfp}%</strong></span>` : ''}
+            ${base.legSymmetry ? `<span>下肢均衡 <strong class="text-forest-900">${escHtml(base.legSymmetry)}</strong></span>` : ''}
+          </div>
+          ` : ''}
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             ${items.map(it => `
               <div class="bg-white rounded-xl p-2.5 border border-slate-200">
@@ -11506,6 +11585,42 @@ ${clientContext}
             </div>
           </div>
 
+          ${(firstMs.smm != null || lastMs.smm != null || firstMs.bfp != null || lastMs.bfp != null || firstMs.legSymmetry || lastMs.legSymmetry) ? (() => {
+            const smmHtml = (firstMs.smm != null && lastMs.smm != null)
+              ? (() => {
+                  const d = +(parseFloat(lastMs.smm) - parseFloat(firstMs.smm)).toFixed(1);
+                  const cls = d > 0 ? "text-emerald-700" : (d < 0 ? "text-amber-700" : "text-slate-500");
+                  return `${firstMs.smm}kg → ${lastMs.smm}kg <span class="text-[10px] font-extrabold ${cls}">(${d === 0 ? '持平' : (d > 0 ? '+' + d : d) + 'kg'})</span>`;
+                })()
+              : (lastMs.smm != null ? `最新 ${lastMs.smm}kg` : `基线 ${firstMs.smm}kg`);
+            const bfpHtml = (firstMs.bfp != null && lastMs.bfp != null)
+              ? (() => {
+                  const d = +(parseFloat(lastMs.bfp) - parseFloat(firstMs.bfp)).toFixed(1);
+                  const cls = d < 0 ? "text-emerald-700" : (d > 0 ? "text-amber-700" : "text-slate-500");
+                  return `${firstMs.bfp}% → ${lastMs.bfp}% <span class="text-[10px] font-extrabold ${cls}">(${d === 0 ? '持平' : (d > 0 ? '+' + d : d) + '%'})</span>`;
+                })()
+              : (lastMs.bfp != null ? `最新 ${lastMs.bfp}%` : (firstMs.bfp != null ? `基线 ${firstMs.bfp}%` : '--'));
+            const symHtml = (firstMs.legSymmetry && lastMs.legSymmetry)
+              ? `${escHtml(firstMs.legSymmetry)} → ${escHtml(lastMs.legSymmetry)}`
+              : escHtml(lastMs.legSymmetry || firstMs.legSymmetry || '未测');
+            return `
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="bg-amber-50/40 rounded-xl p-2.5 border border-amber-200/70">
+                  <div class="text-[10px] text-slate-500">S800 骨骼肌量</div>
+                  <div class="font-extrabold text-forest-900 mt-0.5">${(firstMs.smm != null || lastMs.smm != null) ? smmHtml : '--'}</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                  <div class="text-[10px] text-slate-500">S800 体脂率</div>
+                  <div class="font-extrabold text-forest-900 mt-0.5">${bfpHtml}</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                  <div class="text-[10px] text-slate-500">S800 下肢肌肉均衡</div>
+                  <div class="font-extrabold text-forest-900 mt-0.5">${symHtml}</div>
+                </div>
+              </div>
+            `;
+          })() : ''}
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             ${latestItems.map(it => {
               const baseMatch = (firstMs.items || []).find(x => x.name === it.name);
@@ -11549,7 +11664,12 @@ ${clientContext}
         const tagHtml = isLatest
           ? `<span class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">最新复测</span>`
           : (isFirst ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">期初基线</span>` : `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">第 ${origIdx + 1} 次</span>`);
-        const itemsHtml = (ms.items || []).map(it => `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] text-slate-700"><strong class="text-forest-900">${escHtml(it.name)}</strong> ${it.val}${escHtml(it.unit || '')}</span>`).join("");
+        const s800Tags = [
+          ms.smm != null && ms.smm !== "" ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900 font-semibold">S800 骨骼肌 ${ms.smm}kg</span>` : "",
+          ms.bfp != null && ms.bfp !== "" ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[10px] text-amber-900 font-semibold">体脂 ${ms.bfp}%</span>` : "",
+          ms.legSymmetry ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] text-slate-700 font-semibold">下肢：${escHtml(ms.legSymmetry)}</span>` : ""
+        ].filter(Boolean).join("");
+        const itemsHtml = s800Tags + (ms.items || []).map(it => `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] text-slate-700"><strong class="text-forest-900">${escHtml(it.name)}</strong> ${it.val}${escHtml(it.unit || '')}</span>`).join("");
         return `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -11609,6 +11729,9 @@ ${clientContext}
       stu.height = h;
       stu.weight = w;
       if (!Array.isArray(stu.milestones)) stu.milestones = [];
+      const smmVal = (oa.smm !== "" && oa.smm != null && !isNaN(parseFloat(oa.smm))) ? parseFloat(oa.smm) : null;
+      const bfpVal = (oa.bfp !== "" && oa.bfp != null && !isNaN(parseFloat(oa.bfp))) ? parseFloat(oa.bfp) : null;
+      const symVal = (oa.legSymmetry || "").trim();
       stu.milestones.push({
         id: "ms_" + Date.now(),
         lessonNum: Math.max(1, stu.milestones.length * 5),
@@ -11617,6 +11740,9 @@ ${clientContext}
         weight: w,
         bmi: bmiEval.bmi,
         bmiLabel: bmiEval.label,
+        smm: smmVal,
+        bfp: bfpVal,
+        legSymmetry: symVal,
         title: `体测底账 (${testDate})`,
         fmsRemark: (oa.summaryNote || "").trim(),
         items
