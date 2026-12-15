@@ -1088,8 +1088,8 @@
       <!-- ==================== A. 【🌐 线上 · 青少年体能顾问】7步引流与交付闭环流水线 ==================== -->
       <div id="fit-mode-online" class="space-y-2.5 hidden">
         <div class="flex flex-wrap gap-1 bg-white p-1.5 rounded-xl border border-slate-200">
-          <button type="button" onclick="switchOnlineSub('media')" id="on-sub-media" data-label-key="onSub1" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-forest-900 text-white">1. 🎬 自媒体工作台</button>
-          <button type="button" onclick="switchOnlineSub('crm')" id="on-sub-crm" data-label-key="onSub2" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600">2. 订阅学员与打卡</button>
+          <button type="button" onclick="switchOnlineSub('media')" id="on-sub-media" data-label-key="onSub1" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">1. 🎬 自媒体工作台</button>
+          <button type="button" onclick="switchOnlineSub('crm')" id="on-sub-crm" data-label-key="onSub2" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-forest-900 text-white">2. 订阅学员与打卡</button>
           <button type="button" onclick="switchOnlineSub('intake')" id="on-sub-intake" data-label-key="onSub3" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600">3. 定制诊断问卷</button>
           <button type="button" onclick="switchOnlineSub('blueprint')" id="on-sub-blueprint" data-label-key="onSub4" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600">4. 三阶成长蓝图</button>
           <button type="button" onclick="switchOnlineSub('cards')" id="on-sub-cards" data-label-key="onSub5" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600">5. 模块化周度指导卡</button>
@@ -1099,835 +1099,21 @@
           <button type="button" onclick="switchOnlineSub('cases')" id="on-sub-cases" data-label-key="onSub9" class="on-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600">9. 🏆 成功案例分享</button>
         </div>
 
-        <!-- 线上 Tab 1: 自媒体工作台 (公域短视频/图文引流 → 微信私域 → 诊断问卷) -->
-        <div id="on-panel-media" class="on-panel space-y-2.5">
+        <!-- 线上 Tab 1: 自媒体工作台 (极简三项：主标题 / 正文 / 话题) -->
+        <div id="on-panel-media" class="on-panel hidden space-y-2.5">
           <div class="card p-3.5 bg-forest-900 text-white flex items-center justify-between flex-wrap gap-2">
             <div>
-              <span class="px-2 py-0.5 rounded bg-champagne-500 text-forest-900 font-extrabold text-[10px]">Step 1 · 短视频/图文公域引流 → 微信私域 → 诊断问卷与订阅</span>
-              <h2 class="font-bold text-sm mt-1" data-label-key="onMediaTitle">🎬 线上青少年体能顾问 · 自媒体工作台</h2>
-              <p class="text-[11px] text-slate-300 mt-0.5">围绕 LTAD 敏感期、跟骨防护与居家15分钟积木出片，通过短视频/图文把全国精准家长引入私域并开启诊断</p>
+              <h2 class="font-bold text-sm" data-label-key="onMediaTitle">🎬 线上青少年体能顾问 · 自媒体工作台</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">极简内容库 · 仅保留主标题、正文、话题三项</p>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="openCaseVaultModal('线上')" class="px-2.5 py-1.5 rounded-lg text-xs bg-forest-800 border border-champagne-500/40 text-champagne-400 font-bold">🌟 案例弹药库</button>
-              <button type="button" onclick="openMediaPostModal('online')" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold">+ 新建内容选题</button>
-            </div>
+            <button type="button" onclick="openMediaPostModal('online')" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold">+ 新建内容</button>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="card p-2.5"><div class="text-[11px] text-slate-500">📝 内容库总数</div><div id="statOnMediaTotal" class="text-base font-extrabold text-forest-900">9 条</div></div>
-            <div class="card p-2.5"><div class="text-[11px] text-slate-500">🚀 已发布/爆款</div><div id="statOnMediaPub" class="text-base font-extrabold text-emerald-700">5 条</div></div>
-            <div class="card p-2.5"><div class="text-[11px] text-slate-500">💬 引流加微私域</div><div id="statOnMediaLeads" class="text-base font-extrabold text-amber-700">0 人</div></div>
-            <div class="card p-2.5"><div class="text-[11px] text-slate-500">🧬 进诊断/转化数</div><div id="statOnMediaConv" class="text-base font-extrabold text-champagne-600">0 人</div></div>
-          </div>
-
-          <div class="card p-3 space-y-2.5 border-champagne-500/40 bg-amber-50/20">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <span class="font-bold text-xs text-forest-900">🔗 线上工作流直达联动（引流后无缝衔接私域承接）</span>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">+ 引流来客 → 记咨询意向</button>
-                <button type="button" onclick="copyIntakeTemplate('concise')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-forest-900 text-champagne-400">📋 复制极简诊断问卷发私域</button>
-                <button type="button" onclick="switchOnlineSub('cards')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-forest-900">🧩 从月度指导卡取材</button>
-                <button type="button" onclick="switchOnlineSub('pricing')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">💎 查看权益定价</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/70">
-              <div id="onMediaFilterTabs" class="flex gap-1 overflow-x-auto no-scrollbar">
-          <button type="button" onclick="setMediaStatusFilter('online', 'ALL')" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap bg-forest-900 text-white">全部 (9)</button>
-        
-          <button type="button" onclick="setMediaStatusFilter('online', '选题中')" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap bg-white border border-slate-200 text-slate-600">选题中 (4)</button>
-        
-          <button type="button" onclick="setMediaStatusFilter('online', '脚本待拍')" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap bg-white border border-slate-200 text-slate-600">脚本待拍 (0)</button>
-        
-          <button type="button" onclick="setMediaStatusFilter('online', '已发布')" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap bg-white border border-slate-200 text-slate-600">已发布 (5)</button>
-        
-          <button type="button" onclick="setMediaStatusFilter('online', '爆款复盘')" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap bg-white border border-slate-200 text-slate-600">爆款复盘 (0)</button>
-        </div>
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <select id="onMediaPlatformFilter" onchange="renderMediaStudio('online')" class="border border-slate-200 rounded-lg px-2 py-1 bg-white font-semibold text-forest-900">
-                  <option value="ALL">📱 全部平台</option>
-                  <option value="小红书">小红书</option>
-                  <option value="抖音">抖音</option>
-                  <option value="视频号">视频号</option>
-                  <option value="微信朋友圈">微信朋友圈</option>
-                </select>
-                <select id="onMediaFormatFilter" onchange="renderMediaStudio('online')" class="border border-slate-200 rounded-lg px-2 py-1 bg-white font-semibold text-forest-900">
-                  <option value="ALL">🎬 全部形式</option>
-                  <option value="短视频">短视频</option>
-                  <option value="图文笔记">图文笔记</option>
-                  <option value="朋友圈私域">朋友圈私域</option>
-                </select>
-                <input id="onMediaSearchInput" type="text" oninput="renderMediaStudio('online')" placeholder="🔍 搜主题/标题/话题..." class="border border-slate-200 rounded-lg px-2.5 py-1 bg-white w-44">
-              </div>
-            </div>
-          </div>
-
-          <div id="onMediaList" class="space-y-2.5">
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796302232133')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-slate-100 text-slate-700 border-slate-200">选题中 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-03</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302232133', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796302232133')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796302232133')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796302232133')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|体能跟练前，先懂分级</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">痛点唤醒引流 → 加微领诊断问卷</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">高频痛点共鸣 → 体育硕士力学拆解 → 展示A/B/C居家动作积木 → 引流私域发诊断问卷</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|体能跟练前，先懂分级</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">评论区扣【评估】或私信我，免费发你极简 4 题《青少年体能诊断问卷》，测孩子敏感期与居家重点！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302232133', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302232133', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-slate-500 px-1">🌐 <strong>分平台适配要点：</strong>小红书：标题≤20字+高质感首图；抖音：前3秒强节奏+关键词；视频号：转发朋友圈做熟人背书。</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302232133', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302232133', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796302219306')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-slate-100 text-slate-700 border-slate-200">选题中 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-03</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302219306', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796302219306')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796302219306')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796302219306')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|变向提速，先练刹车力</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">痛点唤醒引流 → 加微领诊断问卷</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">高频痛点共鸣 → 体育硕士力学拆解 → 展示A/B/C居家动作积木 → 引流私域发诊断问卷</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|变向提速，先练刹车力</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">评论区扣【评估】或私信我，免费发你极简 4 题《青少年体能诊断问卷》，测孩子敏感期与居家重点！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302219306', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302219306', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-slate-500 px-1">🌐 <strong>分平台适配要点：</strong>小红书：标题≤20字+高质感首图；抖音：前3秒强节奏+关键词；视频号：转发朋友圈做熟人背书。</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302219306', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302219306', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796302207490')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-slate-100 text-slate-700 border-slate-200">选题中 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-03</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302207490', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796302207490')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796302207490')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796302207490')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|练球护膝的2项自测</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">痛点唤醒引流 → 加微领诊断问卷</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">高频痛点共鸣 → 体育硕士力学拆解 → 展示A/B/C居家动作积木 → 引流私域发诊断问卷</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|练球护膝的2项自测</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  18 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">评论区扣【评估】或私信我，免费发你极简 4 题《青少年体能诊断问卷》，测孩子敏感期与居家重点！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302207490', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302207490', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-slate-500 px-1">🌐 <strong>分平台适配要点：</strong>小红书：标题≤20字+高质感首图；抖音：前3秒强节奏+关键词；视频号：转发朋友圈做熟人背书。</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302207490', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302207490', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796302183511')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-slate-100 text-slate-700 border-slate-200">选题中 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-03</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302183511', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796302183511')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796302183511')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796302183511')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|球类对抗怎么练更稳？</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">痛点唤醒引流 → 加微领诊断问卷</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">高频痛点共鸣 → 体育硕士力学拆解 → 展示A/B/C居家动作积木 → 引流私域发诊断问卷</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|球类对抗怎么练更稳？</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">评论区扣【评估】或私信我，免费发你极简 4 题《青少年体能诊断问卷》，测孩子敏感期与居家重点！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302183511', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796302183511', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-slate-500 px-1">🌐 <strong>分平台适配要点：</strong>小红书：标题≤20字+高质感首图；抖音：前3秒强节奏+关键词；视频号：转发朋友圈做熟人背书。</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302183511', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796302183511', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796301721423')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border-emerald-300">已发布 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-04</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796301721423', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796301721423')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796301721423')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796301721423')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂 | 球类灵敏反应游戏</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">痛点唤醒引流 → 加微领诊断问卷</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">高频痛点共鸣 → 体育硕士力学拆解 → 展示A/B/C居家动作积木 → 引流私域发诊断问卷</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂  |球类灵敏反应游戏</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  <button type="button" onclick="toggleMediaExpand('online', 'ms_online_1796301721423')" class="text-[11px] text-champagne-600 font-bold hover:underline">收起脚本 ▲</button>
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">欢迎来到Leo教练频道
-正式训练前别只会慢跑热身，试试这个抢圈游戏热身
-这个抢圈热身，首先它可以很好地锻炼孩子的观察、抬头、扫描意识无论在各类球队中，都需要观察场上的环境、周边的信息，以便做出更好的决策
-其次，它可以很好地锻炼孩子的反应敏捷.因为这需要很多高频的急停变向，也能让神经兴奋起来
-如果在玩这个游戏过程中，孩子总是抢不到圈，往往是第一步的启动或者脚踝刚性不足亦或是对信息和场上的环境判断不准确
-如果您的孩子有类似的问题 可以私信发给我看具体的问题，我给你具体回复如何练</div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">评论区扣【评估】或私信我，免费发你极简 4 题《青少年体能诊断问卷》，测孩子敏感期与居家重点！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796301721423', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796301721423', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              <div class="text-[11px] text-slate-500 px-1">🌐 <strong>分平台适配要点：</strong>小红书：标题≤20字+高质感首图；抖音：前3秒强节奏+关键词；视频号：转发朋友圈做熟人背书。</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796301721423', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796301721423', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796299648120')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border-emerald-300">已发布 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-11-16</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299648120', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796299648120')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796299648120')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796299648120')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|如何定制青少年训练</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|如何定制青少年训练</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  18 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">欢迎来到Leo教练频道，本期视频分享如何科学定制化的训练青少年盲目的跟练动作，不仅浪费时间，还会容易损伤孩子的骨骼和关节。青少年的体能训练核心在于定制化，真正的定制呢，首先要摸清孩子的体态和心肺基础，其次也必须踩准生长发育规律。比如5~9岁要抓协调，7~11岁要练敏捷，错过敏感期，事倍功半，最后还要根据孩子的性格匹配，是该用游戏引导，还是对抗？踩对发育窗口，孩子才能跑得快，长得高，不受伤。</div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">如果你也想给孩子做科学的体能规划，却不知道从哪一步入手，在评论区打出训练两个字，我发给你，关注我，分享更多青少年体能训练干货。</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299648120', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299648120', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299648120', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299648120', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796299319675')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border-emerald-300">已发布 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-12-03</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299319675', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796299319675')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796299319675')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796299319675')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂|青少年该不该练力量？</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂|青少年该不该练力量？</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">欢迎来到Leo教练频道。本期视频我们来聊一个争议的话题，那就是青少年到底该不该进行力量训练？很多家长乃至教练都经常说，不要让孩子进行力量训练，因为这会压个子长不高。但是在运动科学领域，这早就被推翻了。国际权威机构研究表明，科学的抗阻刺激不仅不压个子，反而能通过张力刺激骨骼，促进生长板的代谢。真正伤害孩子的不是力量本身，而是错误的动作代偿和盲目的上重量。青少年练力量绝不是去扛杠铃，核心是。练神经对肌肉的控制是去练脚踝的刚性，以及训练躯干抗旋转。孩子落地膝盖内扣，冲刺的时候左右摇晃，这些都是基础运动能力不足，这个时候盲目去刷圈去练狂跳绳反而会磨损半月板。科学适度的练和过度瞎练乱练完全是两码事。动作发力一旦搞错，再怎么练都是肌肉代偿。</div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">如果你的孩子正处于生长发育期，在评论区留下你的孩子的年龄加运动项目，我会告诉你应该怎么练，注重什么。关注我，分享更多科学的青少年体能训练干货。</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299319675', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299319675', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299319675', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299319675', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_online_1796299129778')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border-emerald-300">已发布 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-11-02</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299129778', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_online_1796299129778')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_online_1796299129778')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_online_1796299129778')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂 | 提升速度的基础训练</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂 | 提升速度的基础训练</span>
-                  
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  20 字 · ✅小红书合规
-                </span>
-              </div>
-
-              
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">欢迎来到李欧教练频道，本期视频分享提高青少年速度的3个关键。许多家长也会自己带着孩子去训练，但是训练过程中由于不科学的训练方法导致无法很好的提高速度，而且还会导致膝盖痛脚踝疼的效果。基础的能力训练是十分必要的，要想跑得快，先从以下3个测试开始，1单腿连续跳小篮架，如果无法连续且稳定的完成，则说明孩子的脚踝刚性膝盖还有臀部力量都没有准备好。2、干净利落的连续立定跳远过程中不仅看跳多远。而是要观察落地时能否稳定吸收地面的冲击力。三对侧协同的各种节奏跳，这极其考验孩子的手脚的协同性以及对发力时机的把握。协调性差的孩子看上去更像是自己扮自己一样。如果您的孩子有其中一项没达标，千万不用着急，这反而是一个打牢基础的好信号。把基础运动能力打牢，后续进步会更快，我把这套不同年龄的青少年体能训练自测表放在评论区，评论测试我发给你，关注我，分享更多青少年训练干货。</div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">我把这套不同年龄的青少年体能训练自测表放在评论区，评论测试我发给你，关注我，分享更多青少年训练干货。</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299129778', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#青少年体能训练 #儿童体能 #居家体能训练 #CoachLeo</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_online_1796299129778', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299129778', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_online_1796299129778', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        
-          <div class="card p-3.5 space-y-2.5 border border-slate-200">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="cycleMediaStatus('online', 'ms_on_3')" title="点击切换推进状态" class="px-2 py-0.5 rounded border text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border-emerald-300">已发布 ↻</button>
-                <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">短视频 (75-90s)</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">小红书</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">抖音</span><span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900 text-[10px] font-semibold">视频号</span>
-                <span class="text-[10px] text-slate-400">2026-10-30</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] shrink-0">
-                <button type="button" onclick="copyMediaPack('online', 'ms_on_3', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制发布包</button>
-                <button type="button" onclick="openMediaPostModal('online', 'ms_on_3')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
-                <button type="button" onclick="duplicateMediaPost('online', 'ms_on_3')" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-semibold">复用</button>
-                <button type="button" onclick="deleteMediaPost('online', 'ms_on_3')" class="text-rose-400 px-1">删</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-200/80 rounded-xl p-2.5">
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🎯 核心主题</div>
-                <div class="font-bold text-forest-900 mt-0.5 leading-relaxed">Leo教练小课堂 | 速度与爆发力训练</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🚩 转化目的</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-amber-900">🧠 底层逻辑</div>
-                <div class="text-slate-700 mt-0.5 leading-relaxed">—</div>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2 flex-wrap bg-white border border-slate-200 rounded-lg px-2.5 py-2">
-                <div class="flex-1 min-w-0">
-                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
-                  <span class="font-extrabold text-sm text-forest-900">Leo教练小课堂 | 速度与爆发力训练</span>
-                  <div class="text-[11px] text-slate-500 mt-0.5">备选：备选：不用接送折腾！体育硕士拆解青少年线上体能顾问怎么练出效果</div>
-                </div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  19 字 · ✅小红书合规
-                </span>
-              </div>
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-700"><strong class="text-forest-900">⚡ 黄金3秒 / 封面字：</strong>封面大字：不用接送折腾｜每周3次×15分钟，给孩子配一位线上体能顾问</div>
-
-              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold text-forest-900">📝 正文 / 分镜脚本文案</span>
-                  
-                </div>
-                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">欢迎来到Leo教练频道，本期视频分享如何训练青少年的爆发力和速度。
-首先从原地的快速改变摆臂姿势开始，核心训练要连续保持协调，保持稳定。随后，我们换到小篮架，跳跃过程中要始终保持富有弹性。接下来是连续的立定跳远，这可以帮助小运动员们可以快速的发挥自己的爆发力，运用起来。随后，我们进行单脚的连续跳跃。这在爆发力中是。重要的，因为冲刺中正是单腿的不断交换来实现的。后面我们转到户外，从侧滑步加冲刺开始训练，就可以训练他们从不稳定的状态下的冲刺能力。它可以从背身反应速度加冲刺开始训练，这可以很好的训练孩子们的第一步的反应速度。随后，我们回到室内完成一系列腿部力量训练，包括单腿、弓箭步蹲、提膝、体重，最后再加上核心力量训练，保障身体稳定性。</div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
-                <div class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-emerald-900">🧲 私域引流钩子：</strong><span class="text-slate-700">私信回复【蓝图】，免费领一份《青少年 LTAD 敏感期自查表》，看看孩子今年最该重点突破哪一项体能！</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_on_3', 'cta')" class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 flex items-start justify-between gap-2">
-                  <div class="leading-relaxed"><strong class="text-sky-900">🏷️ 话题标签：</strong><span class="text-sky-900 font-medium">#线上体能教练 #青少年体能顾问 #小学生运动 #家庭锻炼 #科学育儿</span></div>
-                  <button type="button" onclick="copyMediaPack('online', 'ms_on_3', 'hashtags')" class="px-1.5 py-0.5 rounded bg-white border border-sky-300 text-sky-900 font-bold shrink-0 text-[10px]">复制</button>
-                </div>
-              </div>
-
-              
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-0.5">
-                  <span class="text-amber-900 font-semibold">💬 引流加微: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_on_3', 'leadsCount', 1)" class="px-1.5 py-0.5 rounded bg-forest-900 text-champagne-400 font-bold text-[10px]">+1</button>
-                </div>
-                <div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
-                  <span class="text-emerald-900 font-semibold">🧬 进诊断/签约: <strong>0</strong></span>
-                  <button type="button" onclick="bumpMediaMetric('online', 'ms_on_3', 'trialCount', 1)" class="px-1.5 py-0.5 rounded bg-emerald-700 text-white font-bold text-[10px]">+1</button>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openOnlineClientModal(null, 'consult')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:opacity-90">💬 录入咨询意向 →</button>
-              </div>
-            </div>
-          </div>
-        </div>
+          <div id="onMediaList" class="space-y-2.5"></div>
         </div>
 
         <!-- 线上 Tab 2: 订阅学员档案与打卡状态 (Subscriber CRM) -->
-        <div id="on-panel-crm" class="on-panel hidden space-y-2.5">
+        <div id="on-panel-crm" class="on-panel space-y-2.5">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="card p-2.5"><div class="text-[11px] text-slate-500">🏃 在服订阅学员</div><div id="statOnFormal" class="text-base font-extrabold text-forest-900">2 人</div></div>
             <div class="card p-2.5"><div class="text-[11px] text-slate-500">⚠️ 流失预警(&gt;5天未打卡)</div><div id="statOnChurn" class="text-base font-extrabold text-rose-600">1 人</div></div>
@@ -3805,11 +2991,11 @@
       <div id="fit-mode-offline" class="space-y-2.5">
         <div class="flex flex-wrap gap-1 bg-white p-1.5 rounded-xl border border-slate-200">
           <button type="button" onclick="switchFitSub('media')" id="fit-sub-media" data-label-key="offSub1" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">1. 🎬 自媒体工作台</button>
-          <button type="button" onclick="switchFitSub('crm')" id="fit-sub-crm" data-label-key="offSub2" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">2. 本地学员与课消</button>
+          <button type="button" onclick="switchFitSub('crm')" id="fit-sub-crm" data-label-key="offSub2" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-forest-900 text-white">2. 本地学员与课消</button>
           <button type="button" onclick="switchFitSub('assessment')" id="fit-sub-assessment" data-label-key="offSub3" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">3. 🧰 交付工具库与体测底账</button>
           <button type="button" onclick="switchFitSub('lessonplan')" id="fit-sub-lessonplan" data-label-key="offSub4" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">4. 60-90分双语教案</button>
           <button type="button" onclick="switchFitSub('pricing')" id="fit-sub-pricing" data-label-key="offSub6" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">5. 全盘阶梯定价(1V1-1V4)</button>
-          <button type="button" onclick="switchFitSub('camp')" id="fit-sub-camp" data-label-key="offSub7" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-forest-900 text-white">6. 业务 SOP</button>
+          <button type="button" onclick="switchFitSub('camp')" id="fit-sub-camp" data-label-key="offSub7" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">6. 业务 SOP</button>
           <button type="button" onclick="switchFitSub('cases')" id="fit-sub-cases" data-label-key="offSub8" class="fit-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-600 hover:bg-slate-50">7. 🏆 成功案例分享</button>
         </div>
 
@@ -3964,7 +3150,7 @@
         </div>
 
         <!-- 线下 Tab 2: 本地学员与课消档案 (Local CRM) -->
-        <div id="fit-panel-crm" class="fit-panel space-y-2.5 hidden">
+        <div id="fit-panel-crm" class="fit-panel space-y-2.5">
           <div id="studentAlertBanner" class="card p-2.5 bg-amber-50/90 border-amber-300 text-xs text-amber-900 space-y-1 hidden"><div class="font-bold text-rose-800">🔥 结课续费提醒：<strong>陈妍羽Clary</strong>(余3/10节) 即将结课，建议前往 Tab 4 生成阶段对比喜报发起续费！</div></div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -4970,7 +4156,7 @@
         </div>
 
         <!-- 线下 Tab 6: 业务全流程 SOP & 续费话术 -->
-        <div id="fit-panel-camp" class="fit-panel space-y-3">
+        <div id="fit-panel-camp" class="fit-panel space-y-3 hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
             <!-- 左侧：我的业务全流程 SOP（7 栏宽） -->
             <div class="lg:col-span-7 space-y-3">
@@ -7629,9 +6815,9 @@
 
     const ui = {
       pillar: "fitness",
-      fitMode: "online",
-      onlineSub: "media",
-      fitSub: "media",
+      fitMode: "offline",
+      onlineSub: "crm",
+      fitSub: "crm",
       onMediaStatusFilter: "ALL",
       offMediaStatusFilter: "ALL",
       mediaExpandedIds: {},
@@ -8061,6 +7247,10 @@
         activeBtn.classList.remove("text-slate-200");
         activeBtn.classList.add("bg-champagne-500", "text-forest-900");
       }
+      if (p === "fitness") {
+        switchFitMode("offline");
+        return;
+      }
       renderAll();
     };
 
@@ -8074,6 +7264,8 @@
       document.getElementById("mode-btn-online").className = mode === "online"
         ? "py-2 px-4 rounded-full text-xs font-bold text-center transition-all bg-forest-900 text-white shadow-xs"
         : "py-2 px-4 rounded-full text-xs font-bold text-center transition-all text-slate-600";
+      if (mode === "offline") switchFitSub("crm");
+      else if (mode === "online") switchOnlineSub("crm");
       renderAll();
     };
 
@@ -12811,6 +12003,15 @@ ${clientContext}
         copyRaw(item.privateCta || "", "✅ 私域引流置顶话术已复制");
         return;
       }
+      if (track === "online") {
+        const pack = [
+          item.title || "",
+          item.body || "",
+          item.hashtags || ""
+        ].filter(Boolean).join("\n\n");
+        copyRaw(pack, "✅ 已复制（主标题 + 正文 + 话题）");
+        return;
+      }
       const pack = [
         `【标题】${item.title}`,
         item.altTitles ? `【备选标题】${item.altTitles}` : "",
@@ -12865,6 +12066,41 @@ ${clientContext}
     window.openMediaPostModal = (track, id = null) => {
       const isOff = track === "offline";
       const exist = id ? getMediaList(track).find(x => x.id === id) : null;
+      if (!isOff) {
+        const p = exist || { title: "", body: "", hashtags: "" };
+        openModal(`
+          <div class="flex items-center justify-between border-b pb-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-forest-900 text-champagne-400 text-[10px] font-bold">🌐 线上·青少年体能顾问</span>
+              <h3 class="font-bold text-sm text-forest-900 mt-1">${id ? "✏️ 编辑内容" : "🎬 新建内容"}</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="text-xs text-slate-400">✕</button>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-[11px] font-bold text-slate-700">📌 主标题</label>
+              <input id="mMpTitle" value="${escHtml(p.title || "")}" placeholder="输入主标题..." class="w-full border border-slate-300 rounded-lg p-2 mt-1 bg-white font-bold text-forest-900" />
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-slate-700">📝 正文</label>
+              <textarea id="mMpBody" rows="8" placeholder="输入正文内容..." class="w-full border border-slate-300 rounded-lg p-2 mt-1 bg-white leading-relaxed">${escHtml(p.body || "")}</textarea>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-slate-700">🏷️ 话题</label>
+              <input id="mMpTags" value="${escHtml(p.hashtags || "")}" placeholder="#青少年体能训练 #居家体能 ..." class="w-full border border-slate-300 rounded-lg p-2 mt-1 bg-white text-sky-900" />
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 border-t">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs text-slate-500">取消</button>
+            <button type="button" onclick="saveMediaPost('online', '${id || ""}')" class="btn-primary px-4 py-1.5 rounded-lg text-xs font-bold">保存</button>
+          </div>
+        `);
+        return;
+      }
       const p = exist || {
         id: "",
         date: getOffsetDate(0),
@@ -13004,6 +12240,45 @@ ${clientContext}
     };
 
     window.saveMediaPost = (track, id) => {
+      if (track === "online") {
+        const list = getMediaList("online");
+        const exist = id ? list.find(x => x.id === id) : null;
+        const title = document.getElementById("mMpTitle").value.trim() || "未命名标题";
+        const body = document.getElementById("mMpBody").value.trim();
+        const hashtags = document.getElementById("mMpTags").value.trim();
+        const obj = exist
+          ? { ...exist, title, theme: title, body, hashtags }
+          : {
+              id: `ms_online_${Date.now()}`,
+              date: getOffsetDate(0),
+              status: "选题中",
+              format: "",
+              platforms: [],
+              theme: title,
+              purpose: "",
+              logic: "",
+              title,
+              altTitles: "",
+              hook: "",
+              body,
+              privateCta: "",
+              hashtags,
+              platformNotes: "",
+              leadsCount: 0,
+              trialCount: 0
+            };
+        if (id) {
+          const idx = list.findIndex(x => x.id === id);
+          if (idx >= 0) list[idx] = obj;
+          else list.unshift(obj);
+        } else {
+          list.unshift(obj);
+        }
+        closeModal();
+        saveState();
+        showToast("✅ 内容已保存并同步");
+        return;
+      }
       const plats = Array.from(document.querySelectorAll('input[name="mMpPlat"]:checked')).map(el => el.value);
       const obj = {
         id: id || `ms_${track}_${Date.now()}`,
@@ -13042,6 +12317,43 @@ ${clientContext}
       const isOff = track === "offline";
       const prefix = isOff ? "off" : "on";
       const list = getMediaList(track);
+      if (!isOff) {
+        const box = document.getElementById("onMediaList");
+        if (!box) return;
+        box.innerHTML = list.map(item => {
+          const isCollapsed = ui.mediaExpandedIds[item.id] === false;
+          const bodyLines = (item.body || "").split("\n");
+          const previewBody = !isCollapsed || bodyLines.length <= 6 ? (item.body || "") : (bodyLines.slice(0, 6).join("\n") + "\n……");
+          return `
+            <div class="card p-3.5 space-y-2.5 border border-slate-200">
+              <div class="flex items-start justify-between gap-2 flex-wrap">
+                <div class="flex-1 min-w-0">
+                  <span class="text-[10px] font-bold text-slate-400 mr-1">📌 主标题</span>
+                  <span class="font-extrabold text-sm text-forest-900">${escHtml(item.title || "未命名标题")}</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[11px] shrink-0">
+                  <button type="button" onclick="copyMediaPack('online', '${item.id}', 'all')" class="btn-gold px-2.5 py-1 rounded text-[11px]">📋 复制</button>
+                  <button type="button" onclick="openMediaPostModal('online', '${item.id}')" class="px-2 py-1 rounded bg-slate-100 text-forest-900 font-bold">✏️ 编辑</button>
+                  <button type="button" onclick="deleteMediaPost('online', '${item.id}')" class="text-rose-400 px-1">删</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-forest-900">📝 正文</span>
+                  ${bodyLines.length > 6 ? `<button type="button" onclick="toggleMediaExpand('online', '${item.id}')" class="text-[11px] text-champagne-600 font-bold hover:underline">${isCollapsed ? "展开全文 ▼" : "收起 ▲"}</button>` : ""}
+                </div>
+                <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escHtml(previewBody || "—")}</div>
+              </div>
+
+              <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-2 text-[11px] leading-relaxed">
+                <strong class="text-sky-900">🏷️ 话题：</strong><span class="text-sky-900 font-medium">${escHtml(item.hashtags || "—")}</span>
+              </div>
+            </div>
+          `;
+        }).join("") || `<div class="card p-6 text-center text-xs text-slate-400">暂无内容，点击右上角「+ 新建内容」添加主标题、正文与话题</div>`;
+        return;
+      }
       const total = list.length;
       const pubCnt = list.filter(x => x.status === "已发布" || x.status === "爆款复盘").length;
       const totalLeads = list.reduce((a, x) => a + (parseInt(x.leadsCount) || 0), 0);
